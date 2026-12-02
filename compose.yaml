@@ -1,0 +1,19 @@
+services:
+  assistant:
+    build: .
+    env_file: .env
+    environment:
+      LISTEN_ADDR: 0.0.0.0:8080
+      DB_PATH: /data/assistant.db
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - assistant_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  assistant_data:

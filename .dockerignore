@@ -1,0 +1,9 @@
+.env
+.git
+work
+data
+*.db
+*.db-shm
+*.db-wal
+server
+server.exe
